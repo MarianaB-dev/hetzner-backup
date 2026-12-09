@@ -1,0 +1,35 @@
+# Backup files and disk images
+backups/
+*.iso
+*.img
+*.img.gz
+*.vdi
+*.vdi.gz
+*.vhd
+*.vhdx
+
+# Archives and database dumps
+*.tar
+*.tar.gz
+*.sql
+*.sql.gz
+*.dump
+
+# SSH keys and credentials
+*.pem
+*.ppk
+id_rsa*
+id_ed25519*
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
