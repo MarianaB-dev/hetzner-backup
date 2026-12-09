@@ -187,14 +187,10 @@ This approach is particularly useful when the original operating system must not
 5. Hetzner documentation: Backing up data
    https://docs.hetzner.com/cloud/servers/how-to-rescue/back-up-data/
 
-### 5.7 Preliminary Conclusion
+### 5.7 Practical Outcome and Conclusion
 
-The initial research identified GNU dd with gzip and Relax-and-Recover (ReaR) as promising approaches.
+Relax-and-Recover (ReaR) was selected for the practical implementation. A bootable ISO containing a compressed backup archive was successfully generated on the Hetzner server and transferred to local storage.
 
-During the practical investigation, ReaR was selected for the initial implementation because it provides bootable recovery media and supports filesystem-level backup.
+The ISO was booted in Oracle VirtualBox, and `rear recover` restored the Ubuntu system to a 50 GB virtual disk. The restored system booted independently of the recovery ISO. MySQL and Apache started successfully, WordPress files were present, and a local HTTPS request returned HTTP 200 OK.
 
-A recovery ISO was successfully generated on the Hetzner server. The ISO contains a compressed backup archive and backup log.
-
-The next steps are to verify the archive integrity, transfer the ISO to local storage, and test the recovery process in VirtualBox.
-
-The restoration process and application consistency, particularly the MySQL database, have not yet been fully verified.
+MySQL data files were included in the backup, but database consistency at backup time was not independently verified because no database quiescing or application-aware backup procedure was confirmed. This remains a limitation for production use.
